@@ -1,0 +1,137 @@
+<div class="auth-container">
+  <!-- Lado Izquierdo -->
+  <div class="animation-section">
+    <div class="animation-content">
+      <div class="animation-header">
+        <h1 class="brand-title">Únete a Nosotros</h1>
+        <p class="brand-subtitle">Crea tu cuenta y comienza tu experiencia</p>
+      </div>
+
+      <!-- Progreso -->
+      <div class="progress-section">
+        <div class="progress-steps">
+          <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+            <mat-icon>person</mat-icon>
+            <span>Datos</span>
+          </div>
+          <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+            <mat-icon>security</mat-icon>
+            <span>Seguridad</span>
+          </div>
+          <div class="step" [class.active]="currentStep >= 3">
+            <mat-icon>check_circle</mat-icon>
+            <span>Listo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beneficios -->
+      <div class="benefits-section">
+        <h3>¿Por qué registrarte?</h3>
+        <div class="benefit-item">
+          <mat-icon>security</mat-icon>
+          <div>
+            <h4>Seguridad</h4>
+            <p>Tus datos estarán protegidos</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <mat-icon>cloud_sync</mat-icon>
+          <div>
+            <h4>Sincronización</h4>
+            <p>Accede desde cualquier dispositivo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lado Derecho - Formulario Simple -->
+  <div class="signup-section">
+    <div class="signup-content">
+      <div class="signup-header">
+        <mat-icon class="signup-icon">person_add</mat-icon>
+        <h2>Crear Cuenta</h2>
+        <p>Completa los siguientes datos para registrarte</p>
+      </div>
+
+      <form (ngSubmit)="onSignup()" #signupForm="ngForm" class="signup-form">
+
+        <!-- Nombre Completo -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre Completo</mat-label>
+          <input matInput type="text" [(ngModel)]="name" name="name" placeholder="Tu nombre completo" [disabled]="isLoading">
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo Electrónico</mat-label>
+          <input matInput type="email" [(ngModel)]="email" name="email" placeholder="tu@email.com" [disabled]="isLoading">
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
+
+        <!-- Teléfono -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Teléfono</mat-label>
+          <input matInput type="tel" [(ngModel)]="phone" name="phone" placeholder="+1 234 567 8900" [disabled]="isLoading">
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+
+        <!-- Contraseña -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="password" name="password" placeholder="Tu contraseña" [disabled]="isLoading">
+          <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- Confirmar Contraseña -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmar Contraseña</mat-label>
+          <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Confirma tu contraseña" [disabled]="isLoading">
+          <button mat-icon-button matSuffix type="button" (click)="toggleConfirmPasswordVisibility()">
+            <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- Términos -->
+        <div class="terms-section">
+          <mat-checkbox [(ngModel)]="acceptTerms" name="acceptTerms" color="primary">
+            Acepto los <a href="#" class="terms-link">términos y condiciones</a>
+          </mat-checkbox>
+        </div>
+
+        <!-- Botón Registro -->
+        <button mat-raised-button color="primary" type="submit" class="signup-button" [disabled]="isLoading">
+          <mat-spinner diameter="20" *ngIf="isLoading" class="signup-spinner"></mat-spinner>
+          <mat-icon *ngIf="!isLoading">person_add</mat-icon>
+          <span>{{ isLoading ? 'Creando cuenta...' : 'Crear Cuenta' }}</span>
+        </button>
+
+        <!-- Mensajes -->
+        <div *ngIf="errorMessage" class="error-message">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+        <div *ngIf="successMessage" class="success-message">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ successMessage }}</span>
+        </div>
+
+      </form>
+
+      <div class="divider"><span>o</span></div>
+
+      <!-- Login -->
+      <div class="login-section">
+        <p>¿Ya tienes cuenta?</p>
+        <button mat-stroked-button color="primary" class="login-button" (click)="goToLogin()">
+          <mat-icon>login</mat-icon>
+          <span>Iniciar Sesión</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
